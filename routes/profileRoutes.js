@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const controller = require('../controllers/profileController');
+const validateProfile = require('../middleware/validateProfile');
+const validateId = require('../middleware/validateId');
+router.get('/', controller.getProfiles);
+router.get('/:id', validateId, controller.getProfileById);
+router.post('/', validateProfile, controller.createProfile);
+router.put('/:id', validateId, validateProfile, controller.updateProfile);
+router.delete('/:id', validateId, controller.deleteProfile);
+module.exports = router;
